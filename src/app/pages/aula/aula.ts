@@ -1,4 +1,12 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import {
+  afterRenderEffect,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CursoService, doisDigitos } from '../../core/curso.service';
 import { ProgressoService } from '../../core/progresso.service';
@@ -42,6 +50,19 @@ export class AulaPagina {
   );
 
   protected readonly mostrarParabens = signal(false);
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  constructor() {
+    // Blocos de código largos rolam na horizontal: com tabindex, quem usa só o teclado
+    // também consegue rolar (o sanitizador do [innerHTML] remove esse atributo do HTML)
+    afterRenderEffect(() => {
+      this.item();
+      for (const pre of this.host.nativeElement.querySelectorAll('.prosa pre')) {
+        pre.setAttribute('tabindex', '0');
+      }
+    });
+  }
 
   protected readonly proximoModulo = computed(() => {
     const atual = this.item()?.modulo;

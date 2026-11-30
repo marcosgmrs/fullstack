@@ -25,16 +25,20 @@ sistemas que estão em produção no serviço público do Rio de Janeiro.
 - **OPI API e OPI-RJ:** Python com FastAPI coletando indicadores públicos, snapshots imutáveis,
   testes de contrato e um portal em React com o mapa dos 92 municípios.
 
-São 11 módulos e 46 aulas: fundamentos (HTTP, REST, Git, TypeScript, SQL), oito módulos que saem
-desses sistemas e dois de tendências de mercado (OpenAPI, Playwright, OpenTelemetry, OWASP, IA no
-produto com RAG, OIDC e passkeys, Kubernetes e serverless). Além das aulas, uma página de
-**Decisões** no formato ADR, **A pilha** com as ferramentas camada por camada e um glossário.
+**Para quem sabe HTML e CSS.** O primeiro módulo ensina JavaScript, terminal e o primeiro
+servidor (uma página que busca dados num servidor Node escrito por você). Depois vêm os
+fundamentos (HTTP, REST, Git, TypeScript, SQL), oito módulos que saem desses sistemas e dois de
+tendências de mercado (OpenAPI, Playwright, OpenTelemetry, OWASP, IA no produto com RAG, OIDC e
+passkeys, Kubernetes e serverless): 12 módulos e 52 aulas. Toda aula abre com um resumo
+**em uma frase**, sem jargão, e cada módulo diz o seu nível. Além das aulas, uma página de
+**Decisões** no formato ADR, **A pilha** com as ferramentas camada por camada e um glossário que
+começa do zero (variável, função, servidor, JSON...).
 
 Nada de endereço interno, nome de servidor ou credencial: o conteúdo é público e um teste confere.
 
 ```bash
 curl fullstack.os.eti.br             # a trilha, no terminal
-curl fullstack.os.eti.br/aula/2-1    # uma aula inteira em texto
+curl fullstack.os.eti.br/aula/1-1    # uma aula inteira em texto
 curl fullstack.os.eti.br/decisoes    # as decisões de arquitetura
 ```
 

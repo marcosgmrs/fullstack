@@ -18,7 +18,8 @@ import { Passo, Trilha } from '../../components/trilha/trilha';
         <div class="meta">
           <span>{{ m.aulas.length }} aulas</span>
           @if (m.origem) {
-            <span class="etiqueta">na prática: {{ m.origem }}</span>
+            <span class="etiqueta">{{ m.nivel }}</span>
+            <span class="etiqueta etiqueta-neutra">{{ m.origem }}</span>
           }
           <span [class.ok]="feitas === m.aulas.length"
             >{{ feitas }}/{{ m.aulas.length }} concluídas</span

@@ -134,3 +134,25 @@ h1 {
     font-size: 9pt;
   }
 }
+
+/* A ideia da aula sem jargão, antes do texto (público: quem sabe HTML) */
+.em-uma-frase {
+  display: grid;
+  gap: 6px;
+  max-width: 68ch;
+  margin: 8px 0 32px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--cor-destaque-fundo);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  background: var(--cor-destaque-suave);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.em-uma-frase .rotulo {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}

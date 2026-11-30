@@ -76,9 +76,8 @@ export function textoPuro(html: string): string {
 }
 
 /** Primeiro parágrafo da aula, em até 160 caracteres (descrição da prévia) */
-export function resumo(aula: Aula): string {
-  const p = aula.conteudo.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? aula.titulo;
-  const limpo = textoPuro(p).replace(/\s+/g, ' ');
+export function resumo(aula: Pick<Aula, 'resumo' | 'titulo'>): string {
+  const limpo = (aula.resumo || aula.titulo).replace(/\s+/g, ' ');
   return limpo.length > 160 ? `${limpo.slice(0, 157).trimEnd()}…` : limpo;
 }
 
@@ -188,6 +187,8 @@ export function aulaNoTerminal(id: string, cores: boolean): string | undefined {
     '',
     `   ${ceu(`// módulo ${dois(modulo.id)} · aula ${numero} de ${modulo.aulas.length}`)}`,
     `   ${forte(aula.titulo)}`,
+    '',
+    `   ${ceu('em uma frase')}  ${aula.resumo}`,
     '',
     corpo,
     '',

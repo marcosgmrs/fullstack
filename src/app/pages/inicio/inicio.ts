@@ -30,7 +30,7 @@ export class Inicio {
   protected readonly totalDecisoes = DECISOES.length;
   protected readonly primeiraAula = this.curso.trilha[0].aula;
 
-  /** Abrir um chamado na intranet, parada por parada (a aula 2-1 conta a história) */
+  /** Abrir um chamado na intranet, parada por parada (a aula 3-1 conta a história) */
   protected readonly etapas: Etapa[] = [
     { camada: 'navegador', faz: 'Angular envia o formulário', nivel: 0, inicio: 0, duracao: 172 },
     { camada: 'nginx', faz: 'repassa /api para a API', nivel: 1, inicio: 3, duracao: 166 },
@@ -42,32 +42,39 @@ export class Inicio {
 
   protected readonly sistemas = [
     {
+      nome: 'Primeiros passos',
+      pilha: 'HTML · JavaScript · terminal · Node',
+      resumo:
+        'Do HTML que você já sabe ao primeiro sistema completo: uma página que busca dados num servidor escrito por você. Depois, HTTP, Git, TypeScript e SQL.',
+      modulos: '1 e 2',
+    },
+    {
       nome: 'Intranet SEDSODH',
       pilha: 'Angular 22 · NestJS · PostgreSQL · Docker',
       resumo:
         'Login pelo Active Directory, módulos liberados por grupo, chamados integrados ao GLPI e ferramentas de PDF que não tiram o arquivo da rede.',
-      modulos: '2 a 6 e 8',
+      modulos: '3 a 7 e 9',
     },
     {
       nome: 'OPI API',
       pilha: 'Python · FastAPI · GitHub Actions',
       resumo:
         'Coleta indicadores de fontes públicas, publica snapshots imutáveis e confere o próprio contrato a cada mudança.',
-      modulos: '7 a 9',
+      modulos: '8 a 10',
     },
     {
       nome: 'OPI-RJ',
       pilha: 'React · Leaflet · Vercel',
       resumo:
         'O portal do Observatório da Pessoa Idosa: mapa dos 92 municípios, pensado para uma API que às vezes está dormindo.',
-      modulos: '8 e 9',
+      modulos: '9 e 10',
     },
     {
       nome: 'O mercado',
       pilha: 'OpenAPI · Playwright · OpenTelemetry · pgvector',
       resumo:
         'O que as vagas pedem e ainda não está nesses sistemas: tipos de ponta a ponta, testes no navegador, observabilidade, IA no produto e nuvem.',
-      modulos: '10 e 11',
+      modulos: '11 e 12',
     },
   ];
 

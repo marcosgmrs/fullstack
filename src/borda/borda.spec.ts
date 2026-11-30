@@ -20,7 +20,7 @@ describe('middleware (borda)', () => {
   });
 
   it('WhatsApp recebe as meta tags da aula', async () => {
-    const r = pedir('/aula/2-3', 'WhatsApp/2.23.20.0')!;
+    const r = pedir('/aula/3-3', 'WhatsApp/2.23.20.0')!;
     const html = await r.text();
     expect(r.headers.get('content-type')).toContain('text/html');
     expect(html).toContain('<meta property="og:title" content="Um repositório, várias peças');
@@ -40,8 +40,9 @@ describe('middleware (borda)', () => {
 
   it('curl numa aula mostra o texto, sem tags HTML', async () => {
     const texto = await pedir('/aula/1-1', 'curl/8.5.0')!.text();
-    expect(texto).toContain('HTTP: métodos, status e cabeçalhos');
-    expect(texto).toContain('A conversa entre o navegador e o servidor');
+    expect(texto).toContain('Do HTML ao sistema');
+    expect(texto).toContain('Você já sabe a parte que as pessoas veem');
+    expect(texto).toContain('em uma frase');
     expect(texto).not.toMatch(/<\/?(p|strong|li)>/);
   });
 
@@ -68,7 +69,7 @@ describe('middleware (borda)', () => {
     expect(textoPuro('<p>Use <code>&lt;main&gt;</code></p><ul><li>um</li></ul>')).toBe(
       'Use <main>\n\n  • um',
     );
-    const longo = { id: 'x', titulo: 't', conteudo: `<p>${'palavra '.repeat(60)}</p>` };
+    const longo = { titulo: 't', resumo: 'palavra '.repeat(60) };
     expect(resumo(longo).length).toBeLessThanOrEqual(160);
   });
 });

@@ -31,7 +31,7 @@ export const DECISOES: Decisao[] = [
       'Toda integração precisa de uma rota na API, o que dá mais trabalho no começo.',
       'Trocar a versão de um sistema integrado afeta só a API.',
     ],
-    aula: '2-2',
+    aula: '3-2',
   },
   {
     id: 'mesma-linguagem-dos-dois-lados',
@@ -46,7 +46,7 @@ export const DECISOES: Decisao[] = [
       'Os conceitos se repetem (injeção de dependência, decorators, módulos).',
       'Para dados e planilhas, outra pilha pode ser melhor: a OPI API usa Python.',
     ],
-    aula: '2-4',
+    aula: '3-4',
   },
   {
     id: 'toda-rota-exige-login',
@@ -61,7 +61,7 @@ export const DECISOES: Decisao[] = [
       'Cada exceção fica visível no código, em cima da rota.',
       'Testes precisam simular uma sessão para quase tudo.',
     ],
-    aula: '4-2',
+    aula: '5-2',
   },
   {
     id: 'sem-senha-guardada',
@@ -76,7 +76,7 @@ export const DECISOES: Decisao[] = [
       'Sem tabela de senhas para proteger.',
       'Se o AD estiver fora do ar, ninguém entra. A conta de emergência fica documentada.',
     ],
-    aula: '6-1',
+    aula: '7-1',
   },
   {
     id: 'token-em-cookie-httponly',
@@ -91,7 +91,7 @@ export const DECISOES: Decisao[] = [
       'SameSite=Strict fecha a porta para CSRF.',
       'O front e a API precisam estar no mesmo site (o Nginx resolve com /api).',
     ],
-    aula: '6-2',
+    aula: '7-2',
   },
   {
     id: 'pglite-em-desenvolvimento',
@@ -106,7 +106,7 @@ export const DECISOES: Decisao[] = [
       'Desenvolvimento e produção usam o mesmo dialeto de SQL.',
       'O log avisa quando o PGlite está em uso, para não confundir com produção.',
     ],
-    aula: '5-2',
+    aula: '6-2',
   },
   {
     id: 'auditoria-sem-conteudo',
@@ -120,7 +120,7 @@ export const DECISOES: Decisao[] = [
       'Dá para responder "quem mudou isso?" sem criar um segundo banco de dados pessoais.',
       'Falha ao auditar não derruba a requisição, mas vai para o log.',
     ],
-    aula: '5-3',
+    aula: '6-3',
   },
   {
     id: 'snapshots-imutaveis',
@@ -135,7 +135,7 @@ export const DECISOES: Decisao[] = [
       'Voltar para a versão anterior é trocar um ponteiro.',
       'O armazenamento cresce com o tempo e precisa de uma política de retenção.',
     ],
-    aula: '7-3',
+    aula: '8-3',
   },
   {
     id: 'fonte-fora-do-ar',
@@ -148,7 +148,7 @@ export const DECISOES: Decisao[] = [
       'Um portal fora do ar deixa um indicador atrasado, não o painel em branco.',
       'É preciso mostrar a data de referência, senão o dado antigo parece novo.',
     ],
-    aula: '7-2',
+    aula: '8-2',
   },
   {
     id: 'middleware-num-arquivo-so',
@@ -162,6 +162,6 @@ export const DECISOES: Decisao[] = [
       'O que roda na Vercel é exatamente o que foi testado.',
       'Ninguém edita o middleware.js à mão; o aviso está no topo do arquivo.',
     ],
-    aula: '8-4',
+    aula: '9-4',
   },
 ];

@@ -6,17 +6,23 @@
 //  nas redes sociais, `curl` no terminal e sitemap.xml. O teste
 //  conteudo.spec.ts funciona como o "contrato" deste arquivo, no estilo da OPI API.
 //
-//  Cada módulo nasce de um sistema em produção (campo `origem`). Nada de
-//  endereço interno, nome de servidor ou credencial: o site é público.
+//  Público: quem sabe HTML e CSS. Toda aula tem um `resumo` em linguagem
+//  simples ("Em uma frase") e cada módulo diz o seu `nivel`.
+//  Cada módulo diz de onde veio (`origem`). Nada de endereço interno, nome de
+//  servidor ou credencial: o site é público.
 //
 //  O `conteudo` é HTML simples, renderizado com [innerHTML] (o Angular
 //  sanitiza). Tags aceitas: h2, h3, p, ul, ol, li, strong, em, code, pre,
 //  blockquote, span, br, a. Os estilos ficam em .prosa (src/styles.css).
 // =====================================================================
 
+export type Nivel = 'primeiros passos' | 'base' | 'intermediário' | 'avançado';
+
 export interface Aula {
   id: string;
   titulo: string;
+  /** A ideia da aula em uma frase, sem jargão (aparece no topo e nas prévias) */
+  resumo: string;
   /** Prompt pronto para copiar e testar numa IA */
   aiTip?: string;
   conteudo: string;
@@ -26,7 +32,8 @@ export interface Modulo {
   id: string;
   titulo: string;
   descricao: string;
-  /** De qual sistema real vieram as decisões do módulo */
+  nivel: Nivel;
+  /** De onde vieram as decisões do módulo (sistema real, fundamentos ou mercado) */
   origem: string;
   aulas: Aula[];
 }
@@ -34,14 +41,221 @@ export interface Modulo {
 export const MODULOS: Modulo[] = [
   {
     id: '1',
-    titulo: 'Fundamentos da Web',
+    titulo: 'Primeiros Passos',
     descricao:
-      'HTTP, REST, Git, TypeScript e SQL: a base que todas as camadas usam, explicada uma vez.',
-    origem: 'Fundamentos',
+      'Para quem sabe HTML e CSS: o que muda num sistema, JavaScript, terminal e o seu primeiro servidor.',
+    nivel: 'primeiros passos',
+    origem: 'Para quem sabe HTML',
     aulas: [
       {
         id: '1-1',
+        titulo: 'Do HTML ao sistema: o que muda',
+        resumo:
+          'Uma página HTML é igual para todo mundo; um sistema tem uma tela, um programa no servidor que decide as coisas e um banco que guarda tudo, e a API é o garçom entre eles.',
+        aiTip:
+          'Peça à IA: "Sei HTML e CSS. Explique, com a analogia de um restaurante, a diferença entre uma página estática e um sistema com front-end, back-end e banco de dados, sem usar jargão."',
+        conteudo: `
+          <h2>Você já sabe a parte que as pessoas veem</h2>
+          <p>Uma página em HTML e CSS é como um <strong>cardápio impresso</strong>: bonito, organizado, mas igual para todo mundo e sem memória. Se você escrever seu nome nele, ninguém mais fica sabendo.</p>
+          <p>Um <strong>sistema</strong> é o restaurante inteiro:</p>
+          <ul>
+          <li><strong>Front-end (o salão):</strong> o que a pessoa vê e toca. É o seu HTML e CSS, mais um pouco de JavaScript para reagir aos cliques.</li>
+          <li><strong>Back-end (a cozinha):</strong> um programa rodando num computador chamado <strong>servidor</strong>. Recebe os pedidos, confere se fazem sentido e prepara a resposta.</li>
+          <li><strong>Banco de dados (a despensa):</strong> onde tudo fica guardado: usuários, chamados, notícias. Sobrevive quando o servidor reinicia.</li>
+          </ul>
+          <p>O garçom que leva os pedidos do salão para a cozinha e traz a resposta de volta é a <strong>API</strong>. O cliente nunca entra na cozinha, e a cozinha nunca vai até a mesa: tudo passa pelo garçom.</p>
+          <h3>Full-stack é saber andar pelo restaurante inteiro</h3>
+          <p>Não é ser especialista em tudo. É entender o caminho completo o bastante para construir uma funcionalidade do começo ao fim e saber onde procurar quando algo dá errado. Este curso faz esse caminho em passos pequenos, a partir do que você já sabe.</p>
+        `,
+      },
+      {
+        id: '1-2',
+        titulo: 'JavaScript para quem sabe HTML',
+        resumo:
+          'JavaScript é o que faz a página reagir: guarda valores em variáveis, agrupa passos em funções e responde a eventos como cliques.',
+        aiTip:
+          'Peça à IA: "Sei HTML. Me ensine o mínimo de JavaScript para: guardar um valor numa variável, escrever uma função, reagir ao clique de um botão e mudar um texto da página. Explique cada linha."',
+        conteudo: `
+          <h2>A linguagem que dá vida à página</h2>
+          <p>HTML diz <em>o que</em> está na página. CSS diz <em>como</em> aparece. <strong>JavaScript</strong> diz <em>o que acontece</em> quando a pessoa interage. Ele roda dentro do navegador, e também fora dele, nos servidores.</p>
+          <pre><code>&lt;p id="contador"&gt;0 cliques&lt;/p&gt;
+&lt;button id="botao"&gt;Clique aqui&lt;/button&gt;
+
+&lt;script&gt;
+  // variável: uma caixa com um valor
+  let cliques = 0;
+  // pega o botão do HTML pelo id
+  const botao = document.getElementById('botao');
+
+  // função: um bloco de passos com nome
+  function contar() {
+    cliques = cliques + 1;
+    document.getElementById('contador').textContent = cliques + ' cliques';
+  }
+
+  // "quando clicar no botão, rode contar"
+  botao.addEventListener('click', contar);
+&lt;/script&gt;</code></pre>
+          <h3>As cinco ideias que você vai usar o tempo todo</h3>
+          <ul>
+          <li><strong>Variável</strong> (<code>let</code>, <code>const</code>): guarda um valor. <code>const</code> não muda; <code>let</code> pode mudar.</li>
+          <li><strong>Função</strong>: um conjunto de passos que você chama pelo nome.</li>
+          <li><strong>Objeto</strong>: um pacote de informações com nomes, como <code>{ nome: 'Ana', setor: 'TI' }</code>.</li>
+          <li><strong>Lista</strong> (array): vários valores em ordem, como <code>['novo', 'resolvido']</code>.</li>
+          <li><strong>Evento</strong>: algo que acontece (clique, digitação) e que dispara uma função.</li>
+          </ul>
+          <p>Salve esse código num arquivo <code>.html</code>, abra no navegador e clique. Depois aperte F12 e abra a aba Console: é lá que o JavaScript conta o que deu errado.</p>
+        `,
+      },
+      {
+        id: '1-3',
+        titulo: 'O terminal sem medo',
+        resumo:
+          'O terminal é uma janela para dar ordens ao computador por texto; com meia dúzia de comandos você já navega e roda projetos.',
+        aiTip:
+          'Peça à IA: "Nunca usei o terminal. Me explique o que ele é e me ensine os 8 comandos mais usados por um desenvolvedor web no Windows e no Linux, com um exemplo de cada."',
+        conteudo: `
+          <h2>Uma conversa por texto com o computador</h2>
+          <p>O <strong>terminal</strong> (no Windows, o PowerShell ou o Terminal) é uma janela onde você digita comandos em vez de clicar. Parece antigo, mas é onde as ferramentas de desenvolvimento vivem: quase todas são usadas assim.</p>
+          <pre><code>pwd                  # onde estou? (mostra a pasta atual)
+ls                   # o que tem aqui? (lista os arquivos)
+cd projetos          # entra na pasta "projetos"
+cd ..                # volta uma pasta
+mkdir meu-site       # cria uma pasta
+code .               # abre a pasta atual no VS Code
+node --version       # o Node está instalado? qual versão?
+npm start            # roda o comando "start" do projeto</code></pre>
+          <p>O <code>#</code> e o que vem depois são comentários: estão aqui só para explicar, não precisa digitar.</p>
+          <h3>Três dicas que evitam sufoco</h3>
+          <ul>
+          <li><strong>Tab completa</strong> nomes de pastas e arquivos. Digite <code>cd proj</code> e aperte Tab.</li>
+          <li><strong>Seta para cima</strong> traz o último comando de volta.</li>
+          <li><strong>Ctrl + C</strong> interrompe um programa que está rodando (como um servidor).</li>
+          </ul>
+          <p>Leia a mensagem de erro inteira antes de se assustar. Na maioria das vezes, ela diz exatamente o que faltou.</p>
+        `,
+      },
+      {
+        id: '1-4',
+        titulo: 'Preparando o computador: Node, VS Code e Git',
+        resumo:
+          'Node roda JavaScript fora do navegador, o npm baixa código pronto, o VS Code é o editor e o Git guarda o histórico.',
+        aiTip:
+          'Peça à IA: "Me guie para instalar o Node.js LTS, o VS Code e o Git no meu computador (diga qual sistema eu uso) e me dê os comandos para conferir se cada um foi instalado corretamente."',
+        conteudo: `
+          <h2>Três instalações e você está pronto</h2>
+          <ul>
+          <li><strong>Node.js</strong> (versão LTS, a de suporte longo): permite rodar JavaScript fora do navegador. Vem com o <strong>npm</strong>, que baixa bibliotecas prontas para o seu projeto.</li>
+          <li><strong>VS Code</strong>: o editor de código mais usado. Gratuito, com extensões para tudo.</li>
+          <li><strong>Git</strong>: guarda o histórico do seu código. A aula 2-3 ensina a usar.</li>
+          </ul>
+          <p>Depois de instalar, abra o terminal e confira:</p>
+          <pre><code>node --version     # algo como v22.x
+npm --version
+git --version</code></pre>
+          <h3>O que é o npm, na prática</h3>
+          <p>Ninguém escreve tudo do zero. O npm é uma loja gratuita de código pronto (os <strong>pacotes</strong>). Num projeto, o arquivo <code>package.json</code> lista quais pacotes ele usa, e o comando <code>npm install</code> baixa todos para a pasta <code>node_modules</code>.</p>
+          <p>A pasta <code>node_modules</code> é grande e pode ser apagada e baixada de novo a qualquer momento. Por isso ela nunca vai para o Git.</p>
+        `,
+      },
+      {
+        id: '1-5',
+        titulo: 'Seu primeiro servidor em 15 linhas',
+        resumo:
+          'Um servidor é um programa que fica esperando pedidos e responde; com Node você escreve um em poucas linhas.',
+        aiTip:
+          'Peça à IA: "Escreva um servidor em Node.js, sem bibliotecas, que responde uma lista de chamados em JSON no endereço /api/chamados, e explique cada linha para quem só sabe HTML."',
+        conteudo: `
+          <h2>Agora você está na cozinha</h2>
+          <p>Crie uma pasta, abra no VS Code e crie o arquivo <code>servidor.js</code>:</p>
+          <pre><code>const http = require('node:http');
+
+const chamados = [
+  { id: 1, assunto: 'Impressora sem toner', status: 'novo' },
+  { id: 2, assunto: 'Senha do e-mail', status: 'resolvido' },
+];
+
+const servidor = http.createServer((pedido, resposta) =&gt; {
+  if (pedido.url === '/api/chamados') {
+    resposta.writeHead(200, { 'Content-Type': 'application/json' });
+    resposta.end(JSON.stringify(chamados));
+  } else {
+    resposta.writeHead(404);
+    resposta.end('Não encontrado');
+  }
+});
+
+servidor.listen(3000, () =&gt; console.log('Rodando em http://localhost:3000'));</code></pre>
+          <p>No terminal, dentro da pasta, rode <code>node servidor.js</code> e abra <code>http://localhost:3000/api/chamados</code> no navegador. A lista aparece em <strong>JSON</strong>, o formato de texto que front e back usam para conversar.</p>
+          <h3>O que acabou de acontecer</h3>
+          <ul>
+          <li><code>localhost</code> é o seu próprio computador; <code>3000</code> é a "porta" onde o servidor atende.</li>
+          <li>O servidor olha o endereço pedido (<code>pedido.url</code>) e decide o que responder.</li>
+          <li><code>200</code> e <code>404</code> são códigos de status: "deu certo" e "não existe". A aula 2-1 explica todos.</li>
+          </ul>
+          <p>Isso é uma API, do tamanho mínimo. O NestJS e o FastAPI que você verá depois fazem o mesmo, com organização para sistemas grandes.</p>
+        `,
+      },
+      {
+        id: '1-6',
+        titulo: 'Sua página conversa com o servidor',
+        resumo:
+          'Com fetch, a página pede dados ao servidor sem recarregar e monta a tela com a resposta.',
+        aiTip:
+          'Peça à IA: "Escreva uma página HTML que usa fetch para buscar /api/chamados de um servidor Node, mostra os chamados numa lista e exibe uma mensagem amigável se o servidor estiver desligado."',
+        conteudo: `
+          <h2>O salão pede, a cozinha responde</h2>
+          <p>Junte as duas pontas. Primeiro, ensine o servidor da aula anterior a entregar a página. Acrescente antes do <code>else</code>:</p>
+          <pre><code>} else if (pedido.url === '/') {
+  resposta.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+  resposta.end(require('node:fs').readFileSync('index.html'));</code></pre>
+          <p>Depois crie o <code>index.html</code> na mesma pasta, reinicie o servidor (Ctrl + C e <code>node servidor.js</code>) e abra <code>http://localhost:3000</code>:</p>
+          <pre><code>&lt;h1&gt;Chamados&lt;/h1&gt;
+&lt;ul id="lista"&gt;&lt;li&gt;Carregando...&lt;/li&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  async function carregar() {
+    const lista = document.getElementById('lista');
+    try {
+      const resposta = await fetch('/api/chamados'); // pede ao servidor
+      const chamados = await resposta.json(); // lê o JSON
+      lista.innerHTML = '';
+      for (const c of chamados) {
+        const item = document.createElement('li');
+        item.textContent = c.assunto + ' (' + c.status + ')';
+        lista.append(item);
+      }
+    } catch {
+      lista.innerHTML = '&lt;li&gt;Não foi possível falar com o servidor.&lt;/li&gt;';
+    }
+  }
+  carregar();
+&lt;/script&gt;</code></pre>
+          <h3>As palavras novas</h3>
+          <ul>
+          <li><strong><code>fetch</code></strong> faz um pedido ao servidor sem recarregar a página.</li>
+          <li><strong><code>async</code> / <code>await</code></strong>: o pedido demora; <code>await</code> espera a resposta chegar antes de seguir.</li>
+          <li><strong><code>try</code> / <code>catch</code></strong>: se algo falhar no <code>try</code>, o <code>catch</code> mostra uma mensagem em vez de deixar a página quebrada.</li>
+          <li>Use <code>textContent</code> para colocar texto vindo do servidor: ele nunca vira HTML, o que evita um ataque chamado XSS.</li>
+          </ul>
+          <p>Pronto: você tem um sistema full-stack de verdade, só que pequeno. Falta o banco, a segurança e a organização. É disso que tratam os próximos módulos.</p>
+        `,
+      },
+    ],
+  },
+  {
+    id: '2',
+    titulo: 'Fundamentos da Web',
+    descricao:
+      'HTTP, REST, Git, TypeScript e SQL: a base que todas as camadas usam, explicada uma vez.',
+    nivel: 'base',
+    origem: 'Fundamentos',
+    aulas: [
+      {
+        id: '2-1',
         titulo: 'HTTP: métodos, status e cabeçalhos',
+        resumo:
+          'HTTP é o idioma da conversa entre navegador e servidor: o método diz o que se quer fazer e o status diz como terminou.',
         aiTip:
           'Peça à IA: "Explique os métodos HTTP (GET, POST, PUT, PATCH, DELETE), os grupos de status (2xx a 5xx) e os cabeçalhos mais comuns, com um exemplo de requisição e resposta completas."',
         conteudo: `
@@ -72,8 +286,10 @@ Content-Type: application/json
         `,
       },
       {
-        id: '1-2',
+        id: '2-2',
         titulo: 'REST e JSON: desenhando rotas',
+        resumo:
+          'REST organiza uma API em endereços que são coisas (como /chamados) e usa o método HTTP para dizer a ação.',
         aiTip:
           'Peça à IA: "Desenhe as rotas REST de um recurso de chamados (listar com filtro e paginação, ver um, criar, mudar status, comentar) e diga qual método e status cada uma usa."',
         conteudo: `
@@ -95,8 +311,10 @@ POST   /api/chamados/4182/comentarios          comenta</code></pre>
         `,
       },
       {
-        id: '1-3',
+        id: '2-3',
         titulo: 'Git no dia a dia: branch, commit e pull request',
+        resumo:
+          'Git tira fotos do seu código a cada passo, para você voltar atrás, trabalhar em paralelo e revisar antes de juntar.',
         aiTip:
           'Peça à IA: "Me ensine um fluxo de Git para uma pessoa só ou uma equipe pequena: criar branch, fazer commits pequenos com boas mensagens, abrir pull request, revisar e integrar na main."',
         conteudo: `
@@ -117,8 +335,10 @@ git push -u origin chamados-anexos # e abre o pull request no GitHub</code></pre
         `,
       },
       {
-        id: '1-4',
+        id: '2-4',
         titulo: 'TypeScript essencial para os dois lados',
+        resumo:
+          'TypeScript é JavaScript com etiquetas de tipo, que avisam do erro no editor antes de o programa rodar.',
         aiTip:
           'Peça à IA: "Explique os recursos de TypeScript que mais uso no front e na API: interfaces, tipos união, narrowing, genéricos simples, unknown em vez de any e o modo strict, com um exemplo de cada."',
         conteudo: `
@@ -146,8 +366,10 @@ function rotulo(c: Chamado): string {
         `,
       },
       {
-        id: '1-5',
+        id: '2-5',
         titulo: 'SQL essencial: consultas, JOIN e índices',
+        resumo:
+          'SQL é a língua para pedir dados a um banco relacional: escolher, filtrar, juntar tabelas e contar.',
         aiTip:
           'Peça à IA: "Com as tabelas chamados e setores, escreva consultas SQL para listar chamados abertos por setor, contar por status e encontrar setores sem chamado, explicando JOIN, GROUP BY e quando criar um índice."',
         conteudo: `
@@ -175,15 +397,18 @@ SELECT status, count(*) FROM chamados GROUP BY status;</code></pre>
     ],
   },
   {
-    id: '2',
+    id: '3',
     titulo: 'O Mapa do Full-stack',
     descricao:
       'O que acontece entre o clique e o banco, quem fala com quem e como organizar o repositório.',
+    nivel: 'base',
     origem: 'Intranet SEDSODH',
     aulas: [
       {
-        id: '2-1',
+        id: '3-1',
         titulo: 'Do clique ao banco: o caminho de uma requisição',
+        resumo:
+          'Um clique passa por navegador, servidor web, API, outros sistemas e banco; saber o caminho ajuda a descobrir onde algo quebrou.',
         aiTip:
           'Peça à IA: "Desenhe em texto o caminho de uma requisição numa aplicação Angular + NestJS + PostgreSQL atrás de um Nginx, do clique do usuário até a linha no banco, e diga onde cada tipo de erro costuma aparecer."',
         conteudo: `
@@ -206,8 +431,10 @@ SELECT status, count(*) FROM chamados GROUP BY status;</code></pre>
         `,
       },
       {
-        id: '2-2',
+        id: '3-2',
         titulo: 'A regra de ouro: o navegador só fala com a API',
+        resumo:
+          'Tudo o que chega ao navegador pode ser visto por qualquer pessoa, então senhas e acessos a outros sistemas ficam só no servidor.',
         aiTip:
           'Peça à IA: "Explique por que um front-end nunca deve chamar diretamente o banco de dados ou um sistema interno com credencial, e mostre como mover essa chamada para uma rota da API."',
         conteudo: `
@@ -225,8 +452,10 @@ SELECT status, count(*) FROM chamados GROUP BY status;</code></pre>
         `,
       },
       {
-        id: '2-3',
+        id: '3-3',
         titulo: 'Um repositório, várias peças: o monorepo',
+        resumo:
+          'Guardar a tela, a API e a documentação no mesmo repositório deixa as mudanças relacionadas andarem juntas.',
         aiTip:
           'Peça à IA: "Proponha uma estrutura de monorepo para um sistema com front Angular, API NestJS, scripts de infraestrutura e documentação, explicando o que vai em cada pasta e como evitar dependências cruzadas."',
         conteudo: `
@@ -246,8 +475,10 @@ docs          arquitetura, roadmap, pedidos à TI, identidade visual</code></pre
         `,
       },
       {
-        id: '2-4',
+        id: '3-4',
         titulo: 'Escolher a pilha pelo problema, não pela moda',
+        resumo:
+          'Não existe linguagem melhor em geral; escolhe-se a que resolve aquele problema com menos risco para quem vai manter.',
         aiTip:
           'Peça à IA: "Compare NestJS e FastAPI para dois casos: um sistema interno com regras de negócio e login corporativo, e uma API de dados que coleta e publica indicadores públicos. Recomende um para cada e justifique."',
         conteudo: `
@@ -269,15 +500,18 @@ docs          arquitetura, roadmap, pedidos à TI, identidade visual</code></pre
     ],
   },
   {
-    id: '3',
+    id: '4',
     titulo: 'Front-end Angular de Verdade',
     descricao:
       'Standalone, signals, zoneless e rotas lazy num sistema com muitos módulos, sem confundir esconder com proteger.',
+    nivel: 'intermediário',
     origem: 'Intranet SEDSODH',
     aulas: [
       {
-        id: '3-1',
+        id: '4-1',
         titulo: 'Standalone, signals e zoneless no dia a dia',
+        resumo:
+          'No Angular atual, os dados da tela ficam em signals, e a tela se atualiza sozinha quando eles mudam.',
         aiTip:
           'Peça à IA: "Converta este componente Angular que usa @Input, ngOnInit e subscribe para a forma moderna com input(), signals, computed() e toSignal(), explicando cada troca."',
         conteudo: `
@@ -294,8 +528,10 @@ readonly chamado = computed(() =&gt; this.lista().find((c) =&gt; c.id === this.i
         `,
       },
       {
-        id: '3-2',
+        id: '4-2',
         titulo: 'Rotas lazy: um bundle por módulo',
+        resumo:
+          'Cada área do sistema vira um arquivo separado, baixado só quando alguém entra nela, e a primeira página abre mais rápido.',
         aiTip:
           'Peça à IA: "Organize as rotas de uma intranet com módulos Comunicação, Financeiro e TI usando loadComponent e loadChildren, de forma que cada módulo seja um arquivo JavaScript separado."',
         conteudo: `
@@ -313,8 +549,10 @@ readonly chamado = computed(() =&gt; this.lista().find((c) =&gt; c.id === this.i
         `,
       },
       {
-        id: '3-3',
+        id: '4-3',
         titulo: 'O menu esconde, a API protege',
+        resumo:
+          'Esconder um botão não protege nada: quem garante que só a pessoa certa vê o dado é a API.',
         aiTip:
           'Peça à IA: "Escreva um guard funcional do Angular que só libera uma rota se a sessão tiver um módulo, e explique por que esse guard sozinho não protege os dados."',
         conteudo: `
@@ -330,8 +568,10 @@ readonly chamado = computed(() =&gt; this.lista().find((c) =&gt; c.id === this.i
         `,
       },
       {
-        id: '3-4',
+        id: '4-4',
         titulo: 'Tema e acessibilidade sem "piscar"',
+        resumo:
+          'Um script pequeno aplica o tema antes de a página aparecer, sem piscar e sem quebrar as regras de segurança.',
         aiTip:
           'Peça à IA: "Implemente tema claro/escuro num app Angular que respeita a preferência do sistema, lembra a escolha e não pisca na carga, compatível com uma Content-Security-Policy que proíbe script inline."',
         conteudo: `
@@ -352,15 +592,18 @@ readonly chamado = computed(() =&gt; this.lista().find((c) =&gt; c.id === this.i
     ],
   },
   {
-    id: '4',
+    id: '5',
     titulo: 'API com NestJS',
     descricao:
       'Módulos, guards e decorators próprios, validação e a API como porteira das integrações.',
+    nivel: 'intermediário',
     origem: 'Intranet SEDSODH',
     aulas: [
       {
-        id: '4-1',
+        id: '5-1',
         titulo: 'Módulos, controllers e serviços',
+        resumo:
+          'No NestJS, cada assunto da API tem um módulo, com uma parte que recebe o pedido e outra que aplica as regras.',
         aiTip:
           'Peça à IA: "Explique a divisão entre módulo, controller e serviço no NestJS usando o exemplo de um módulo de notícias com listar, criar e publicar, e mostre onde fica cada regra."',
         conteudo: `
@@ -377,8 +620,10 @@ readonly chamado = computed(() =&gt; this.lista().find((c) =&gt; c.id === this.i
         `,
       },
       {
-        id: '4-2',
+        id: '5-2',
         titulo: 'Guards e decorators que contam a regra',
+        resumo:
+          'Uma etiqueta em cima da rota diz quem pode usá-la, e um porteiro único confere isso em todos os pedidos.',
         aiTip:
           'Peça à IA: "Crie no NestJS um decorator @RequerModulo(nome) com SetMetadata e um guard global que lê esse metadado e responde 403 quando a sessão não tem o módulo."',
         conteudo: `
@@ -397,8 +642,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '4-3',
+        id: '5-3',
         titulo: 'Validar o que entra, sempre',
+        resumo:
+          'O formulário confere os dados para ajudar quem digita, mas a API confere de novo, porque qualquer um pode chamá-la diretamente.',
         aiTip:
           'Peça à IA: "Liste as validações que uma rota de abrir chamado deve fazer no servidor (tipos, tamanhos, campos obrigatórios, anexos) e mostre como implementá-las no NestJS."',
         conteudo: `
@@ -414,8 +661,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '4-4',
+        id: '5-4',
         titulo: 'A API como porteira das integrações',
+        resumo:
+          'A API conversa com os outros sistemas por você e trata as falhas deles, para que uma queda lá não derrube tudo aqui.',
         aiTip:
           'Peça à IA: "Desenhe um módulo de integração NestJS para um sistema externo (ex.: GLPI) com timeout, tratamento de erro e cache, de forma que a falha do sistema externo não derrube a intranet."',
         conteudo: `
@@ -433,15 +682,18 @@ export class FinanceiroController { ... }</code></pre>
     ],
   },
   {
-    id: '5',
+    id: '6',
     titulo: 'Dados com PostgreSQL',
     descricao:
       'Modelagem com migrações legíveis, o mesmo Postgres no notebook, auditoria e backup.',
+    nivel: 'intermediário',
     origem: 'Intranet SEDSODH',
     aulas: [
       {
-        id: '5-1',
+        id: '6-1',
         titulo: 'Migrações SQL legíveis com Drizzle',
+        resumo:
+          'Mudanças no banco são feitas por arquivos SQL numerados, aplicados uma vez e em ordem, fáceis de revisar.',
         aiTip:
           'Peça à IA: "Compare Drizzle e Prisma para uma API NestJS com PostgreSQL, focando em consultas tipadas, migrações em SQL puro e geração de código, e diga quando cada um faz mais sentido."',
         conteudo: `
@@ -461,8 +713,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '5-2',
+        id: '6-2',
         titulo: 'PGlite: o mesmo Postgres no notebook',
+        resumo:
+          'PGlite é um PostgreSQL que roda dentro do Node, ótimo para desenvolver sem instalar um banco.',
         aiTip:
           'Peça à IA: "Explique o que é o PGlite (Postgres em WebAssembly) e mostre como fazer uma API Node usar PostgreSQL em produção e PGlite em desenvolvimento com o mesmo código Drizzle."',
         conteudo: `
@@ -479,8 +733,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '5-3',
+        id: '6-3',
         titulo: 'Auditoria: quem, o quê, quando (nunca o conteúdo)',
+        resumo:
+          'O sistema anota quem fez o quê e quando, mas não copia o conteúdo, para não guardar dados pessoais sem necessidade.',
         aiTip:
           'Peça à IA: "Modele uma tabela de auditoria para um sistema público que atenda à LGPD: o que registrar, o que nunca registrar e por quanto tempo guardar."',
         conteudo: `
@@ -496,8 +752,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '5-4',
+        id: '6-4',
         titulo: 'Backup que você já restaurou',
+        resumo:
+          'Backup bom é automático, guardado em outro lugar e testado de verdade com uma restauração.',
         aiTip:
           'Peça à IA: "Escreva um roteiro de backup diário de PostgreSQL em Docker Compose, com retenção de 14 dias, e um procedimento para testar a restauração num banco separado."',
         conteudo: `
@@ -516,15 +774,18 @@ export class FinanceiroController { ... }</code></pre>
     ],
   },
   {
-    id: '6',
+    id: '7',
     titulo: 'Login Corporativo',
     descricao:
       'Active Directory por LDAP, sessão em cookie httpOnly e permissões por papel, módulo e escopo.',
+    nivel: 'intermediário',
     origem: 'Intranet SEDSODH',
     aulas: [
       {
-        id: '6-1',
+        id: '7-1',
         titulo: 'LDAP sem guardar senha',
+        resumo:
+          'A intranet pergunta ao Active Directory se a senha está certa e não guarda senha nenhuma.',
         aiTip:
           'Peça à IA: "Explique o fluxo de autenticação LDAP com conta de serviço (bind de serviço, busca do usuário, bind com a senha do usuário) e por que o sistema nunca precisa guardar a senha de ninguém."',
         conteudo: `
@@ -545,8 +806,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '6-2',
+        id: '7-2',
         titulo: 'JWT em cookie httpOnly',
+        resumo:
+          'Depois do login, a sessão fica num cookie que o JavaScript da página não consegue ler, o que dificulta o roubo.',
         aiTip:
           'Peça à IA: "Compare guardar um JWT no localStorage e num cookie httpOnly, SameSite=Strict e Secure, explicando os riscos de XSS e CSRF em cada caso."',
         conteudo: `
@@ -563,8 +826,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '6-3',
+        id: '7-3',
         titulo: 'Papel, módulos e escopo',
+        resumo:
+          'As permissões respondem três perguntas: o que a pessoa faz, quais áreas vê e sobre quais dados pode agir.',
         aiTip:
           'Peça à IA: "Modele permissões para um sistema interno com três dimensões: papel (admin, gestor, colaborador), módulos liberados e escopo (só o próprio setor ou todos). Mostre a tabela e a checagem no guard."',
         conteudo: `
@@ -581,8 +846,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '6-4',
+        id: '7-4',
         titulo: 'A tela de administração que se protege',
+        resumo:
+          'A tela de permissões tem travas para ninguém tirar o próprio acesso de administrador por engano.',
         aiTip:
           'Peça à IA: "Liste as travas de segurança que uma tela de administração de permissões precisa ter para evitar que um administrador se bloqueie ou deixe o sistema sem nenhum administrador."',
         conteudo: `
@@ -603,15 +870,18 @@ export class FinanceiroController { ... }</code></pre>
     ],
   },
   {
-    id: '7',
+    id: '8',
     titulo: 'API de Dados com Python',
     descricao:
       'FastAPI, coletores que não quebram quando a fonte muda, snapshots imutáveis e testes de contrato.',
+    nivel: 'intermediário',
     origem: 'OPI-RJ e OPI API',
     aulas: [
       {
-        id: '7-1',
+        id: '8-1',
         titulo: 'FastAPI e Pydantic: o contrato vira código',
+        resumo:
+          'FastAPI é uma forma de fazer APIs em Python em que o modelo dos dados já valida e documenta tudo.',
         aiTip:
           'Peça à IA: "Crie um modelo Pydantic para um indicador público (município, ano, valor, fonte) e uma rota FastAPI que o devolve, mostrando como a documentação OpenAPI é gerada automaticamente."',
         conteudo: `
@@ -630,8 +900,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '7-2',
+        id: '8-2',
         titulo: 'Coletores com cache e plano B',
+        resumo:
+          'Quando uma fonte pública cai, o coletor usa o último dado bom e avisa a data dele.',
         aiTip:
           'Peça à IA: "Escreva um coletor Python que baixa dados de uma API pública com timeout e novas tentativas, guarda o último resultado bom e usa esse resultado quando a fonte estiver fora do ar, registrando o aviso."',
         conteudo: `
@@ -648,8 +920,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '7-3',
+        id: '8-3',
         titulo: 'Snapshots imutáveis e versionados',
+        resumo:
+          'Cada coleta gera uma cópia completa e datada dos dados, que nunca é alterada depois.',
         aiTip:
           'Peça à IA: "Explique o padrão de snapshots imutáveis para dados publicados (cada coleta gera uma versão nova e nunca sobrescreve a anterior) e como servir sempre a versão mais recente."',
         conteudo: `
@@ -665,8 +939,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '7-4',
+        id: '8-4',
         titulo: 'Testes de contrato e monitor de lacunas',
+        resumo:
+          'Testes de contrato conferem se a API continua entregando os dados no formato que as telas esperam.',
         aiTip:
           'Peça à IA: "Escreva testes de contrato em pytest que conferem a forma da resposta de uma API de indicadores (campos, tipos, 92 municípios) usando dados de exemplo versionados, sem depender da internet."',
         conteudo: `
@@ -685,15 +961,18 @@ export class FinanceiroController { ... }</code></pre>
     ],
   },
   {
-    id: '8',
+    id: '9',
     titulo: 'Automação e Entrega',
     descricao:
       'GitHub Actions agendado, CI que impede o erro de chegar, Docker Compose e o que a Vercel ensinou.',
+    nivel: 'intermediário',
     origem: 'OPI API e sites os.eti.br',
     aulas: [
       {
-        id: '8-1',
+        id: '9-1',
         titulo: 'GitHub Actions como agendador',
+        resumo:
+          'O GitHub Actions roda tarefas em horários marcados, como coletar dados toda segunda, sem você manter um servidor.',
         aiTip:
           'Peça à IA: "Escreva um workflow do GitHub Actions que roda um coletor Python toda segunda-feira, faz commit dos dados novos só se algo mudou e não falha a execução inteira quando uma fonte está fora do ar."',
         conteudo: `
@@ -713,8 +992,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '8-2',
+        id: '9-2',
         titulo: 'CI: o erro para antes de chegar',
+        resumo:
+          'A cada envio de código, um robô compila e testa tudo; se algo quebrar, ele avisa antes de ir para o ar.',
         aiTip:
           'Peça à IA: "Monte um workflow de CI para um projeto Angular que roda build, testes e uma checagem de arquivo gerado (falha se alguém esqueceu de regenerar), e explique a ordem dos passos."',
         conteudo: `
@@ -729,8 +1010,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '8-3',
+        id: '9-3',
         titulo: 'Docker Compose para o sistema inteiro',
+        resumo:
+          'O Docker Compose descreve todas as peças do sistema num arquivo e liga tudo com um comando.',
         aiTip:
           'Peça à IA: "Escreva um docker-compose.yml para Nginx, API Node, PostgreSQL e um serviço de backup diário, com rede interna, volumes persistentes e só o Nginx exposto para fora."',
         conteudo: `
@@ -749,8 +1032,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '8-4',
+        id: '9-4',
         titulo: 'Deploy na Vercel: CSP e middleware',
+        resumo:
+          'Duas lições de publicação: a regra de segurança bloqueava o próprio Angular, e um arquivo do middleware precisava ir empacotado.',
         aiTip:
           'Peça à IA: "Escreva uma Content-Security-Policy para um app Angular publicado na Vercel que proíbe script inline, e explique por que o Angular precisa de inlineCritical: false para funcionar com ela."',
         conteudo: `
@@ -767,15 +1052,18 @@ export class FinanceiroController { ... }</code></pre>
     ],
   },
   {
-    id: '9',
+    id: '10',
     titulo: 'Resiliência e Produto',
     descricao:
       'Lidar com servidor que dorme, interface guiada por dados, avaliação honesta e documentação para quem vem depois.',
+    nivel: 'intermediário',
     origem: 'OPI-RJ, intranet e este site',
     aulas: [
       {
-        id: '9-1',
+        id: '10-1',
         titulo: 'Quando o servidor dorme: cold start',
+        resumo:
+          'Servidores gratuitos dormem; a tela tenta de novo com calma, mostra o último dado guardado e explica a espera.',
         aiTip:
           'Peça à IA: "Implemente no front-end uma chamada a uma API que pode estar acordando (cold start de até 50 segundos), com novas tentativas espaçadas, mensagem de espera para o usuário e uso do último resultado guardado."',
         conteudo: `
@@ -791,8 +1079,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '9-2',
+        id: '10-2',
         titulo: 'Interface guiada por dados',
+        resumo:
+          'Em vez de uma tela para cada coisa, uma lista de dados e um componente que monta as telas a partir dela.',
         aiTip:
           'Peça à IA: "Transforme esta lista de cards escrita à mão no template Angular numa lista de dados tipada com @for, de forma que adicionar um item novo seja só acrescentar um objeto no array."',
         conteudo: `
@@ -808,8 +1098,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '9-3',
+        id: '10-3',
         titulo: 'Avaliar com honestidade',
+        resumo:
+          'Escrever o que ainda está frágil é parte do trabalho, e a IA ajuda quando você pede franqueza.',
         aiTip:
           'Peça à IA: "Faça uma avaliação honesta deste projeto: o que está bom, o que é frágil, o que está faltando e o que você faria primeiro. Não suavize."',
         conteudo: `
@@ -826,8 +1118,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '9-4',
+        id: '10-4',
         titulo: 'Documentar para a próxima sessão',
+        resumo:
+          'Um arquivo curto com comandos, regras e lições ajuda a próxima pessoa, ou a próxima IA, a continuar o projeto.',
         aiTip:
           'Peça à IA: "Escreva um arquivo de instruções para agentes de IA (CLAUDE.md) deste projeto com: o que ele é, comandos, onde ficam as coisas, regras de código e o que nunca fazer. Máximo de 40 linhas."',
         conteudo: `
@@ -847,15 +1141,18 @@ export class FinanceiroController { ... }</code></pre>
     ],
   },
   {
-    id: '10',
+    id: '11',
     titulo: 'Mercado: Qualidade e Operação',
     descricao:
       'O que as vagas pedem além do código: tipos de ponta a ponta, testes no navegador, observabilidade e segurança.',
+    nivel: 'avançado',
     origem: 'Tendência de mercado',
     aulas: [
       {
-        id: '10-1',
+        id: '11-1',
         titulo: 'Tipos de ponta a ponta com OpenAPI',
+        resumo:
+          'A API descreve o próprio formato num documento padrão, e a tela gera os tipos a partir dele para não quebrar em silêncio.',
         aiTip:
           'Peça à IA: "Mostre como gerar automaticamente os tipos TypeScript de um front Angular a partir do OpenAPI de uma API (NestJS ou FastAPI), e como o CI pode falhar quando o contrato muda sem o front acompanhar."',
         conteudo: `
@@ -872,8 +1169,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '10-2',
+        id: '11-2',
         titulo: 'Testes de ponta a ponta com Playwright',
+        resumo:
+          'Playwright abre um navegador de verdade e testa o caminho que a pessoa faz, clicando e digitando.',
         aiTip:
           'Peça à IA: "Escreva um teste Playwright que faz login, abre um formulário, envia e confere a mensagem de sucesso, usando seletores por papel e rótulo (getByRole, getByLabel) em vez de classes CSS."',
         conteudo: `
@@ -892,8 +1191,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '10-3',
+        id: '11-3',
         titulo: 'Observabilidade: logs, métricas e rastros',
+        resumo:
+          'Logs, métricas e rastros mostram o que está acontecendo no sistema sem precisar esperar alguém reclamar.',
         aiTip:
           'Peça à IA: "Explique a diferença entre logs, métricas e rastros (traces), e mostre como instrumentar uma API Node com OpenTelemetry para ver quanto tempo cada requisição passa no banco e em serviços externos."',
         conteudo: `
@@ -909,19 +1210,21 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '10-4',
+        id: '11-4',
         titulo: 'Segurança: o OWASP Top 10 na prática',
+        resumo:
+          'O OWASP Top 10 é a lista das falhas de segurança mais comuns na web, e a maioria se evita com hábitos simples.',
         aiTip:
           'Peça à IA: "Revise esta rota de API contra o OWASP Top 10: controle de acesso, injeção, falhas de autenticação, configuração e registro. Liste o que encontrou por ordem de gravidade."',
         conteudo: `
           <h2>A lista que todo full-stack deveria conhecer</h2>
           <p>O <strong>OWASP Top 10</strong> reúne as falhas mais encontradas em aplicações web. Muitas já apareceram neste curso:</p>
           <ul>
-          <li><strong>Controle de acesso quebrado</strong> (o primeiro da lista): o guard que só existe no front. Aula 3-3.</li>
-          <li><strong>Injeção:</strong> montar SQL concatenando texto do usuário. ORMs e consultas parametrizadas resolvem. Aula 1-5.</li>
-          <li><strong>Falhas de criptografia:</strong> senha trafegando sem HTTPS. Aula 4-3.</li>
+          <li><strong>Controle de acesso quebrado</strong> (o primeiro da lista): o guard que só existe no front. Aula 4-3.</li>
+          <li><strong>Injeção:</strong> montar SQL concatenando texto do usuário. ORMs e consultas parametrizadas resolvem. Aula 2-5.</li>
+          <li><strong>Falhas de criptografia:</strong> senha trafegando sem HTTPS. Aula 5-3.</li>
           <li><strong>Configuração insegura:</strong> CSP ausente, mensagens de erro com detalhes internos.</li>
-          <li><strong>Falhas de registro e monitoramento:</strong> ataque que ninguém vê. Aula 5-3.</li>
+          <li><strong>Falhas de registro e monitoramento:</strong> ataque que ninguém vê. Aula 6-3.</li>
           </ul>
           <h3>Segurança é um hábito de revisão</h3>
           <p>Peça à IA para revisar cada rota nova contra a lista, e rode <code>npm audit</code> ou <code>pip-audit</code> no CI para dependências com falhas conhecidas. A IA também erra em segurança: ela é uma segunda leitura, não a única.</p>
@@ -930,20 +1233,23 @@ export class FinanceiroController { ... }</code></pre>
     ],
   },
   {
-    id: '11',
+    id: '12',
     titulo: 'Mercado: IA e Nuvem',
     descricao:
       'IA dentro do produto, login moderno, containers além do Compose e quando o serverless compensa.',
+    nivel: 'avançado',
     origem: 'Tendência de mercado',
     aulas: [
       {
-        id: '11-1',
+        id: '12-1',
         titulo: 'IA dentro do produto: a API chama o modelo',
+        resumo:
+          'Para usar IA no produto, a sua API chama o modelo com a chave guardada no servidor, controlando custo e dados pessoais.',
         aiTip:
           'Peça à IA: "Desenhe uma rota de API que chama um modelo de linguagem para resumir um texto, com a chave só no servidor, limite de uso por pessoa, timeout e tratamento de resposta inválida."',
         conteudo: `
           <h2>A mesma regra de sempre: credencial não mora no navegador</h2>
-          <p>Recursos de IA (resumir, classificar, responder perguntas) viraram item comum em produto. A arquitetura é a da aula 2-2: o navegador fala com a <strong>sua</strong> API, e a API chama o modelo com a chave guardada no servidor.</p>
+          <p>Recursos de IA (resumir, classificar, responder perguntas) viraram item comum em produto. A arquitetura é a da aula 3-2: o navegador fala com a <strong>sua</strong> API, e a API chama o modelo com a chave guardada no servidor.</p>
           <h3>O que muda quando há um modelo no caminho</h3>
           <ul>
           <li><strong>Custo por uso:</strong> cada chamada custa. Limite por pessoa e por minuto, e guarde em cache respostas repetidas.</li>
@@ -954,8 +1260,10 @@ export class FinanceiroController { ... }</code></pre>
         `,
       },
       {
-        id: '11-2',
+        id: '12-2',
         titulo: 'RAG e busca por significado com pgvector',
+        resumo:
+          'RAG faz a IA responder a partir dos seus documentos, buscando os trechos mais parecidos com a pergunta.',
         aiTip:
           'Peça à IA: "Explique RAG (geração aumentada por recuperação) e mostre como guardar embeddings no PostgreSQL com pgvector e buscar os trechos mais parecidos com uma pergunta."',
         conteudo: `
@@ -974,29 +1282,33 @@ LIMIT 5;</code></pre>
         `,
       },
       {
-        id: '11-3',
+        id: '12-3',
         titulo: 'Login moderno: OIDC e passkeys',
+        resumo:
+          'Os logins modernos entregam a conferência da senha a um provedor confiável ou trocam a senha por uma chave no aparelho.',
         aiTip:
           'Peça à IA: "Compare login por LDAP direto, OpenID Connect (OIDC) com um provedor de identidade e passkeys (WebAuthn), com vantagens, riscos e quando usar cada um."',
         conteudo: `
           <h2>Para onde o login está indo</h2>
-          <p>O bind LDAP da aula 6-1 funciona bem dentro de uma rede corporativa. Fora dela, o mercado padronizou duas peças:</p>
+          <p>O bind LDAP da aula 7-1 funciona bem dentro de uma rede corporativa. Fora dela, o mercado padronizou duas peças:</p>
           <ul>
           <li><strong>OpenID Connect (OIDC):</strong> a aplicação não vê a senha. Ela redireciona para um provedor de identidade (Microsoft Entra ID, Google, Keycloak, gov.br), que devolve quem é a pessoa. É o "Entrar com..." que você conhece.</li>
           <li><strong>Passkeys (WebAuthn):</strong> em vez de senha, uma chave criptográfica guardada no aparelho e liberada por digital, rosto ou PIN. Não há senha para vazar nem para cair em golpe de phishing.</li>
           </ul>
           <h3>O que continua igual</h3>
-          <p>Seja qual for o login, a sessão segue a aula 6-2 (cookie httpOnly) e as permissões seguem a aula 6-3. Trocar a forma de entrar não muda quem protege o dado: a API.</p>
+          <p>Seja qual for o login, a sessão segue a aula 7-2 (cookie httpOnly) e as permissões seguem a aula 7-3. Trocar a forma de entrar não muda quem protege o dado: a API.</p>
         `,
       },
       {
-        id: '11-4',
+        id: '12-4',
         titulo: 'Containers além do Compose',
+        resumo:
+          'Kubernetes coordena muitas cópias de containers em várias máquinas; para sistemas pequenos, o Compose basta.',
         aiTip:
           'Peça à IA: "Explique em linguagem simples o que o Kubernetes resolve que o Docker Compose não resolve, e me ajude a decidir se um sistema com uma API e um banco precisa dele."',
         conteudo: `
           <h2>Compose para um servidor, orquestrador para muitos</h2>
-          <p>O Docker Compose da aula 8-3 sobe tudo numa máquina. Quando o sistema precisa de várias máquinas, réplicas e atualização sem parar o serviço, entra um <strong>orquestrador</strong>, e o mais usado é o <strong>Kubernetes</strong>.</p>
+          <p>O Docker Compose da aula 9-3 sobe tudo numa máquina. Quando o sistema precisa de várias máquinas, réplicas e atualização sem parar o serviço, entra um <strong>orquestrador</strong>, e o mais usado é o <strong>Kubernetes</strong>.</p>
           <h3>O que ele faz</h3>
           <ul>
           <li>Mantém o número de cópias que você pediu e recria as que caírem.</li>
@@ -1008,8 +1320,10 @@ LIMIT 5;</code></pre>
         `,
       },
       {
-        id: '11-5',
+        id: '12-5',
         titulo: 'Serverless e edge: quando compensa',
+        resumo:
+          'Serverless cobra só pelo uso e escala sozinho, em troca de cold start, limite de tempo e dependência do fornecedor.',
         aiTip:
           'Peça à IA: "Compare hospedar uma API num servidor sempre ligado, em funções serverless e na edge, considerando custo, cold start, limite de tempo e acesso ao banco."',
         conteudo: `
@@ -1022,7 +1336,7 @@ LIMIT 5;</code></pre>
           </ul>
           <h3>O que você aceita</h3>
           <ul>
-          <li><strong>Cold start</strong>, como na aula 9-1.</li>
+          <li><strong>Cold start</strong>, como na aula 10-1.</li>
           <li>Limite de tempo por execução: tarefas longas vão para filas ou agendamentos.</li>
           <li>Conexões com banco precisam de pool externo, porque cada função abriria a sua.</li>
           <li>Dependência do fornecedor: o código fica preso às regras da plataforma.</li>

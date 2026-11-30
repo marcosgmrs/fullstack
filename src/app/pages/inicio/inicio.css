@@ -398,3 +398,8 @@ h2 {
     padding-left: calc(var(--nivel, 0) * 0.5ch);
   }
 }
+
+/* Primeiros passos ocupa a linha inteira: é por onde quem sabe só HTML começa */
+.sistemas li:first-child {
+  grid-column: 1 / -1;
+}

@@ -11,9 +11,9 @@ import { ProgressoService } from '../../core/progresso.service';
       <span class="sobretitulo">// trilha completa</span>
       <h1>Módulos</h1>
       <p>
-        {{ curso.modulos.length }} módulos e {{ curso.totalAulas }} aulas, do primeiro prompt ao
-        produto no ar. Siga na ordem ou pule para o que precisa agora: o progresso fica salvo neste
-        navegador.
+        {{ curso.modulos.length }} módulos e {{ curso.totalAulas }} aulas, do HTML que você já sabe
+        ao sistema no ar. Quem está começando segue na ordem; quem já programa pode pular para o
+        nível que precisa: o progresso fica salvo neste navegador.
       </p>
       @if (progresso.comecou()) {
         <div class="geral" role="group" aria-label="Seu progresso">
@@ -47,7 +47,8 @@ import { ProgressoService } from '../../core/progresso.service';
               <span class="meta">
                 <span>{{ m.aulas.length }} aulas</span>
                 @if (m.origem) {
-                  <span class="etiqueta">na prática: {{ m.origem }}</span>
+                  <span class="etiqueta">{{ m.nivel }}</span>
+                  <span class="etiqueta etiqueta-neutra">{{ m.origem }}</span>
                 }
                 @if (feitas) {
                   <span class="feitas">{{ feitas }}/{{ m.aulas.length }} concluídas</span>

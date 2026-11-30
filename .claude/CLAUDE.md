@@ -26,7 +26,10 @@ publicado na Vercel em https://fullstack.os.eti.br. Marca e cores em `docs/IDENT
 
 - O site é público: NUNCA publicar IP, nome de servidor, endereço interno, usuário ou credencial
   dos sistemas da secretaria (há um teste que procura IPs e segredos).
-- Cada módulo tem `origem` (de qual sistema veio, "Fundamentos" ou "Tendência de mercado").
+- Público: quem sabe HTML e CSS. Explique cada termo novo na primeira vez (ou ponha no glossário),
+  prefira analogias e exemplos que rodam. Toda aula tem `resumo` ("em uma frase", sem jargão).
+- Cada módulo tem `nivel` (primeiros passos → base → intermediário → avançado, sem voltar) e
+  `origem` (sistema real, "Fundamentos", "Tendência de mercado"...).
 - Português do Brasil, tom direto e didático. Sem emojis como ícones.
 - HTML das aulas só com: h2, h3, p, ul, ol, li, strong, em, code, pre, blockquote, span, br, a.
 - Ids das aulas seguem `módulo-posição` (4-1, 4-2...). `aiTip` no formato `Peça à IA: "..."`.

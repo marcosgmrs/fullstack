@@ -84,6 +84,21 @@ describe('Conteúdo do curso', () => {
     }
   });
 
+  it('toda aula tem um resumo "em uma frase", sem HTML e sem exagero', () => {
+    for (const a of AULAS) {
+      expect(a.resumo.length, `resumo da aula ${a.id}`).toBeGreaterThan(40);
+      expect(a.resumo.length, `resumo da aula ${a.id} longo demais`).toBeLessThanOrEqual(200);
+      expect(a.resumo, `aula ${a.id}`).not.toMatch(/[<>]/);
+    }
+  });
+
+  it('o curso começa em "primeiros passos" e o nível nunca volta atrás', () => {
+    const ordem = ['primeiros passos', 'base', 'intermediário', 'avançado'];
+    expect(MODULOS[0].nivel).toBe('primeiros passos');
+    const posicoes = MODULOS.map((m) => ordem.indexOf(m.nivel));
+    expect(posicoes).toEqual([...posicoes].sort((x, y) => x - y));
+  });
+
   it('prompts para testar seguem o formato "Peça à IA: ..."', () => {
     for (const a of AULAS.filter((x) => x.aiTip)) {
       expect(a.aiTip, `aula ${a.id}`).toMatch(/^Peça à IA: ".+"$/s);

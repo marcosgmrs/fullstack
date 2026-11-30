@@ -25,6 +25,11 @@
       </div>
     </header>
 
+    <p class="em-uma-frase">
+      <span class="rotulo">Em uma frase</span>
+      {{ item.aula.resumo }}
+    </p>
+
     @if (pendente()) {
       <div class="pendente">
         <p class="sobretitulo">// em construção</p>
