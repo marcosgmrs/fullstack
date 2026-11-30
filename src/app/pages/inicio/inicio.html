@@ -1,0 +1,172 @@
+<section class="hero">
+  <div class="hero-texto">
+    <span class="sobretitulo">// estudos a partir de sistemas em produção</span>
+    <h1>
+      Do navegador<br />
+      ao banco,<br />
+      <span class="destaque">com sistemas reais.</span>
+    </h1>
+    <p class="lead">
+      Full-stack do jeito que acontece no serviço público: uma intranet em Angular e NestJS com
+      login pelo Active Directory, e uma API de dados em Python que alimenta um observatório. Cada
+      aula parte de uma decisão que está no ar, com o porquê e o preço.
+    </p>
+    <div class="cta">
+      @if (progresso.proximaAula(); as proxima) {
+        @if (progresso.comecou()) {
+          <a class="btn btn-primario" [routerLink]="['/aula', proxima.aula.id]"
+            >Continuar de onde parei</a
+          >
+        } @else {
+          <a class="btn btn-primario" [routerLink]="['/aula', primeiraAula.id]"
+            >Começar pela primeira aula</a
+          >
+        }
+      } @else {
+        <a class="btn btn-primario" routerLink="/modulos">Rever os módulos</a>
+      }
+      <a class="btn" routerLink="/decisoes">Ler as decisões</a>
+    </div>
+    @if (progresso.comecou()) {
+      <p class="progresso suave">
+        <span class="barra" aria-hidden="true"
+          ><span [style.width.%]="progresso.percentual()"></span
+        ></span>
+        {{ progresso.totalConcluidas() }}/{{ curso.totalAulas }} aulas concluídas
+      </p>
+    }
+  </div>
+
+  <!-- O caminho de uma requisição, como um rastreamento (trace) mostraria -->
+  <figure class="rastro" aria-labelledby="rastro-legenda">
+    <figcaption id="rastro-legenda" class="rastro-topo">
+      <code>POST /api/chamados</code>
+      <span>o caminho de um clique</span>
+    </figcaption>
+    <ol class="rastro-corpo">
+      @for (e of etapas; track e.camada; let i = $index) {
+        <li [style.--atraso]="i * 90 + 'ms'">
+          <span class="camada" [style.--nivel]="e.nivel">{{ e.camada }}</span>
+          <span class="faz">{{ e.faz }}</span>
+          <span class="trilho" aria-hidden="true"
+            ><span
+              [style.left.%]="(e.inicio / total) * 100"
+              [style.width.%]="(e.duracao / total) * 100"
+            ></span
+          ></span>
+          <span class="ms">{{ e.duracao }} ms</span>
+        </li>
+      }
+    </ol>
+    <p class="rastro-fim">
+      <span class="ok">201 Created</span> <span>{{ total }} ms</span>
+    </p>
+  </figure>
+</section>
+
+<section class="numeros" aria-label="O que tem aqui">
+  <a routerLink="/modulos"
+    ><strong>{{ curso.modulos.length }}</strong> módulos</a
+  >
+  <a routerLink="/modulos"
+    ><strong>{{ curso.totalAulas }}</strong> aulas</a
+  >
+  <a routerLink="/decisoes"
+    ><strong>{{ totalDecisoes }}</strong> decisões</a
+  >
+  <a routerLink="/ferramentas"
+    ><strong>{{ totalFerramentas }}</strong> na pilha</a
+  >
+</section>
+
+<section class="bloco" aria-labelledby="sistemas">
+  <div class="bloco-cabeca">
+    <span class="sobretitulo">// de onde vem o conteúdo</span>
+    <h2 id="sistemas">Três sistemas no ar, e o que o mercado pede</h2>
+    <p class="suave">
+      Nada de app de lista de tarefas. Os exemplos saem de sistemas usados por servidores públicos e
+      pela população, com as restrições de verdade: rede interna, LGPD, plano gratuito e pouca
+      gente. O primeiro módulo dá a base; os dois últimos vão além, nas tendências que as vagas
+      cobram.
+    </p>
+  </div>
+  <ul class="sistemas">
+    @for (s of sistemas; track s.nome) {
+      <li>
+        <h3>{{ s.nome }}</h3>
+        <p class="pilha-curta">{{ s.pilha }}</p>
+        <p>{{ s.resumo }}</p>
+        <p class="modulos-de">módulos {{ s.modulos }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="bloco" aria-labelledby="trilha">
+  <div class="bloco-cabeca">
+    <span class="sobretitulo">// a trilha</span>
+    <h2 id="trilha">Do que está no ar ao que vem por aí</h2>
+  </div>
+  <ol class="trilha">
+    @for (m of curso.modulos; track m.id) {
+      <li>
+        <a [routerLink]="['/modulos', m.id]">
+          <span class="n" aria-hidden="true">{{ doisDigitos(m.id) }}</span>
+          <span class="t"
+            ><span class="visualmente-oculto">Módulo {{ m.id }}: </span>{{ m.titulo }}</span
+          >
+          <span class="etiqueta etiqueta-neutra">{{ m.origem }}</span>
+        </a>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="bloco" aria-labelledby="metodo">
+  <div class="bloco-cabeca">
+    <span class="sobretitulo">// como ler cada aula</span>
+    <h2 id="metodo">Problema, decisão, prompt</h2>
+  </div>
+  <ol class="passos">
+    <li>
+      <span class="n">01</span>
+      <h3>O problema real</h3>
+      <p>O que estava acontecendo no sistema, e por que a solução óbvia não servia.</p>
+    </li>
+    <li>
+      <span class="n">02</span>
+      <h3>O que foi feito</h3>
+      <p>
+        A decisão, o código que importa e o preço pago por ela. Sem esconder o que ficou frágil.
+      </p>
+    </li>
+    <li>
+      <span class="n">03</span>
+      <h3>Peça à IA</h3>
+      <p>Um prompt pronto para você reproduzir a ideia no seu projeto e conferir o que voltou.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="bloco bastidores" aria-labelledby="bastidores">
+  <div class="bloco-cabeca">
+    <span class="sobretitulo">// bastidores</span>
+    <h2 id="bastidores">Este site segue as mesmas regras</h2>
+    <p class="suave">
+      CSP sem script inline, contrato do conteúdo testado a cada push, acessibilidade conferida no
+      axe e nenhum endereço interno publicado. O código está aberto.
+    </p>
+    <a [href]="site.repositorio" target="_blank" rel="noopener noreferrer"
+      >Ver o código no GitHub <span aria-hidden="true">↗</span
+      ><span class="visualmente-oculto">(abre em nova aba)</span></a
+    >
+  </div>
+  <dl class="pilha">
+    @for (b of bastidores; track b.nome) {
+      <div>
+        <dt>{{ b.nome }}</dt>
+        <dd>{{ b.papel }}</dd>
+      </div>
+    }
+  </dl>
+</section>

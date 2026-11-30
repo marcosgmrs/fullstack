@@ -1,0 +1,400 @@
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding: 72px 0 56px;
+}
+
+.hero-texto {
+  display: grid;
+  gap: 22px;
+  animation: surgir 0.5s ease-out both;
+}
+
+h1 {
+  font-size: clamp(40px, 6.4vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.destaque {
+  color: var(--cor-destaque);
+}
+
+.lead {
+  max-width: 52ch;
+  font-size: 18px;
+  color: var(--cor-texto-secundario);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.progresso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+}
+
+.progresso .barra {
+  width: 140px;
+}
+
+/* ---------- Rastreamento (trace) ----------
+   Painel sempre escuro, como uma ferramenta de observabilidade. As barras usam o azul-céu
+   da marca; cada linha surge em sequência (desligado com "reduzir movimento"). */
+.rastro {
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio-grande);
+  background: #0d0d0d;
+  color: #e6e6e6;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  font-family: var(--fonte-mono);
+  animation: surgir 0.6s 0.1s ease-out both;
+}
+
+:root[data-contraste='alto'] .rastro {
+  background: #000;
+}
+
+.rastro-topo,
+.rastro-fim {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  font-size: 12.5px;
+  color: #a3a3a3;
+}
+
+.rastro-topo {
+  border-bottom: 1px solid #262626;
+}
+
+.rastro-topo code {
+  color: #7dd3fc;
+}
+
+.rastro-fim {
+  border-top: 1px solid #262626;
+}
+
+.rastro-fim .ok {
+  color: #4ade80;
+}
+
+.rastro-corpo {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  padding: 14px 18px;
+}
+
+.rastro-corpo li {
+  display: grid;
+  grid-template-columns: 12ch 1fr 7ch;
+  grid-template-areas:
+    'camada faz ms'
+    'camada trilho ms';
+  column-gap: 14px;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 13px;
+  animation: surgir 0.4s ease-out both;
+  animation-delay: calc(0.3s + var(--atraso, 0ms));
+}
+
+.camada {
+  grid-area: camada;
+  padding-left: calc(var(--nivel, 0) * 1ch);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.faz {
+  grid-area: faz;
+  font-family: var(--fonte);
+  font-size: 12.5px;
+  color: #a3a3a3;
+}
+
+.trilho {
+  grid-area: trilho;
+  position: relative;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: #1c1c1c;
+}
+
+.trilho span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 3px;
+  border-radius: 2px;
+  background: #38bdf8;
+}
+
+:root[data-contraste='alto'] .trilho span {
+  background: #7dd3fc;
+}
+
+.ms {
+  grid-area: ms;
+  justify-self: end;
+  color: #a3a3a3;
+  font-size: 12px;
+}
+
+/* ---------- Números ---------- */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  overflow: hidden;
+}
+
+.numeros a {
+  display: grid;
+  gap: 2px;
+  padding: 20px 24px;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.numeros a + a {
+  border-left: 1px solid var(--cor-borda);
+}
+
+.numeros a:hover {
+  background: var(--cor-fundo-card);
+}
+
+.numeros strong {
+  font-family: var(--fonte-mono);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--cor-texto);
+}
+
+/* ---------- Blocos ---------- */
+.bloco {
+  padding: 88px 0 0;
+}
+
+.bloco-cabeca {
+  display: grid;
+  gap: 10px;
+  max-width: 620px;
+  margin-bottom: 36px;
+}
+
+h2 {
+  font-size: clamp(26px, 3.6vw, 34px);
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  list-style: none;
+}
+
+.passos li {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 26px 24px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  background: var(--cor-fundo-card);
+}
+
+.passos .n {
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  color: var(--cor-destaque);
+}
+
+.passos h3 {
+  font-size: 20px;
+}
+
+.passos p {
+  color: var(--cor-texto-secundario);
+}
+
+.sistemas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  list-style: none;
+}
+
+.sistemas li {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 26px 24px;
+  border: 1px solid var(--cor-borda);
+  border-top: 3px solid var(--cor-destaque-fundo);
+  border-radius: var(--raio-grande);
+  background: var(--cor-fundo-card);
+}
+
+.sistemas h3 {
+  font-size: 20px;
+}
+
+.pilha-curta,
+.modulos-de {
+  font-family: var(--fonte-mono);
+  font-size: 12.5px;
+}
+
+.pilha-curta {
+  color: var(--cor-destaque);
+}
+
+.sistemas p {
+  color: var(--cor-texto-secundario);
+}
+
+.trilha {
+  list-style: none;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.trilha a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  padding: 18px 8px;
+  border-bottom: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.trilha a:hover {
+  background: var(--cor-fundo-card);
+}
+
+.trilha .n {
+  font-family: var(--fonte-mono);
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+}
+
+.trilha a:hover .n {
+  color: var(--cor-destaque);
+}
+
+.trilha .t {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.bastidores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.bastidores .bloco-cabeca {
+  align-content: start;
+}
+
+.pilha {
+  display: grid;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.pilha div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.pilha dt {
+  font-family: var(--fonte-mono);
+  font-size: 14px;
+  color: var(--cor-destaque);
+}
+
+.pilha dd {
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 48px;
+  }
+
+  .bastidores {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .sistemas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .numeros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .numeros a:nth-child(3) {
+    border-left: 0;
+  }
+
+  .numeros a:nth-child(n + 3) {
+    border-top: 1px solid var(--cor-borda);
+  }
+
+  .passos,
+  .sistemas {
+    grid-template-columns: 1fr;
+  }
+
+  .bloco {
+    padding-top: 64px;
+  }
+
+  .pilha div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .rastro-corpo li {
+    grid-template-columns: 10ch 1fr 6ch;
+    column-gap: 10px;
+    font-size: 12px;
+  }
+
+  .camada {
+    padding-left: calc(var(--nivel, 0) * 0.5ch);
+  }
+}
